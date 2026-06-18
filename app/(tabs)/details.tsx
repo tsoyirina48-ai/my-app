@@ -2,12 +2,15 @@ import React from 'react';
 import { ScrollView, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 
 export default function DetailsScreen() {
   // Этот хук получает данные, которые мы передадим с главной страницы
   const { name, price, image } = useLocalSearchParams();
 
   return (
+    <SafeAreaView style={{ flex: 1 }}>
     <ScrollView style={styles.container}>
       <Image source={image} style={styles.mainImage} contentFit="contain" />
       
@@ -26,6 +29,7 @@ export default function DetailsScreen() {
         </TouchableOpacity>
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 

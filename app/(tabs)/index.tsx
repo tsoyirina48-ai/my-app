@@ -1,7 +1,11 @@
 import { Image } from 'expo-image';
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View, TouchableOpacity, SafeAreaView } from 'react-native';
-import ProductCard from '../../components/ProductCard'; // Импортируем вашу карточку
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+
+
+
 
 const productImages: { [key: number]: any } = {
   1: require('../../assets/images/1.webp'),
@@ -74,16 +78,32 @@ const products = Array.from({ length: 57 }, (_, i) => {
 });
 
 export default function MainScreen() {
+  const router = useRouter();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const handleProfilePress = () => {
+    if (isLoggedIn) {
+      router.push('/login');
+    } else {
+      router.push('/register');
+    }
+  };
+  
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={{ flex: 1}}>
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       {/* 1. HEADER */}
       <View style={styles.header}>
+      <View style={styles.headerLeft}>
         <TouchableOpacity><Text style={styles.icon}>☰</Text></TouchableOpacity>
         <Text style={styles.logo}>ROUNZ</Text>
+       </View>
         <View style={styles.headerRight}>
-          <TouchableOpacity><Text style={styles.icon}>👤</Text></TouchableOpacity>
-          <TouchableOpacity style={styles.iconMargin}><Text style={styles.icon}>🛒</Text></TouchableOpacity>
+
+          <TouchableOpacity style={styles.iconMargin} onPress={() => router.push('/login')}>
+            <Text style={styles.icon}>👤</Text></TouchableOpacity>
+
+          <TouchableOpacity onPress={() => router.push('/cart')}>
+            <Text style={styles.icon}>🛒</Text></TouchableOpacity>
         </View>
       </View>
 
@@ -187,10 +207,18 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     letterSpacing: 1,
+    marginLeft: 15,
+  },
+  headerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    
   },
   headerRight: {
     flexDirection: 'row',
-  },
+    alignItems: 'center',
+    gap: 20,
+},
   icon: {
     fontSize: 20,
   },

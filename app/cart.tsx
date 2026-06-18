@@ -1,11 +1,14 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { useState }from 'react';
+import  { SafeAreaView } from 'react-native-safe-area-context';
 
 
 
 export default function CartScreen() {
   return (
+     <SafeAreaView style={{ flex: 1 }}>
+
     <ScrollView style={styles.container}>
       <Text style={styles.headerTitle}>장바구니</Text>
       
@@ -25,6 +28,7 @@ export default function CartScreen() {
         </TouchableOpacity>
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 

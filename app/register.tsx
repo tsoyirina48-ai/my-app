@@ -1,13 +1,27 @@
+import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import * as Linking from 'expo-linking';
+
+
+
 
 export default function RegisterScreen() {
+  const router = useRouter();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const handleNaver = () => {
+    Linking.openURL('https://nid.naver.com/user2/join/agree');
+  };
+  const handleKakao = () => {
+    Linking.openURL('https://accounts.kakao.com/weblogin/create_account');
+  };
 
   return (
+    <SafeAreaView style={{ flex: 1 }}>
     <ScrollView style={styles.container}>
       <Text style={styles.title}>회원가입</Text>
       
@@ -49,24 +63,34 @@ export default function RegisterScreen() {
       <TouchableOpacity style={styles.registerButton} onPress={() => console.log('Регистрация:', { name, email })}>
         <Text style={styles.buttonText}>회원가입</Text>
       </TouchableOpacity>
+      <Text style={styles.loginLink}>이미 계정이 있으신가요?
+        <Text style={{ color: '#3b5b99', textDecorationLine: 'underline' }}
+        onPress={() => router.push('/login')} 
+        >
+          로그인
+        </Text>
+      </Text>
 
       <View style={styles.divider} />
-      <TouchableOpacity style={styles.naverButton}>
+      <TouchableOpacity style={styles.naverButton}
+      onPress={handleNaver}>
         <View style={styles.buttonContent}>
-            <Image source={require('@/assets/images/logo_naver.png')}
-            style={{ width: 20, height: 20, marginRight: 10 }} />
+            <Image source={require('@/assets/logo_naver.png')}
+            style={{ width: 30, height: 30, marginRight: 10 }} />
           <Text style={styles.buttonText}>네이버로 회원가입</Text>
         </View>
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.kakaoButton}>
+      <TouchableOpacity style={styles.kakaoButton}
+      onPress={handleKakao}>
         <View style={styles.buttonContent}>
-            <Image source={require('@/assets/images/logo_kakao.png')}
+            <Image source={require('@/assets/logo_kakao.png')}
             style={{ width: 26, height: 24, marginRight: 10 }} />
             <Text style={styles.kakaoButtonText}>카카오로 회원가입</Text>
         </View>
       </TouchableOpacity>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -81,5 +105,7 @@ const styles = StyleSheet.create({
   buttonContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   naverButton: { backgroundColor: '#03A94D', padding: 15, marginTop: 10, borderRadius: 8 },
   kakaoButton: { backgroundColor: '#FEE500', padding: 15, marginTop: 10, borderRadius: 8 },
-  kakaoButtonText: { color: '#000', fontWeight: 'bold' }
+  kakaoButtonText: { color: '#000', fontWeight: 'bold' },
+  loginLink: { marginTop: 15, textAlign: 'center', color: '#666' 
+  }
 });
